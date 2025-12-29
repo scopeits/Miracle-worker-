@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miracle Worker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box.highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stat-box.success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .stat-box.danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-win {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .btn-breakeven {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            color: white;
+        }
+
+        .btn-loss {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #757f9a 0%, #d7dde8 100%);
+            color: #333;
+            grid-column: span 3;
+        }
+
+        .history {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item.win {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .history-item.breakeven {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .history-item.loss {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .progression-indicator {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .progression-indicator strong {
+            color: #667eea;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #0d47a1;
+        }
+
+        .wager-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .wager-math {
+            font-size: 18px;
+            color: #bf360c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏇 Miracle Worker</h1>
+            <p>Smart Dynamic Percentage System</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>Initial Setup</h2>
+                <div class="input-group">
+                    <label>Starting Bankroll ($)</label>
+                    <input type="number" id="bankroll" value="1000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Starting Bet Percentage (%)</label>
+                    <input type="number" id="startPercent" value="2" min="0.1" max="100" step="0.1">
+                </div>
+                <button onclick="initializeSystem()" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">Initialize System</button>
+            </div>
+
+            <div class="section" id="mainSection" style="display:none;">
+                <h2>Current Status</h2>
+                <div class="stats-grid">
+                    <div class="stat-box highlight">
+                        <div class="stat-label">Current Bankroll</div>
+                        <div class="stat-value" id="currentBankroll">$0.00</div>
+                    </div>
+                    <div class="stat-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                        <div class="stat-label">Peak Bankroll 🏆</div>
+                        <div class="stat-value" id="peakBankroll">$0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Current Bet</div>
+                        <div class="stat-value" id="currentBet">$0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value" id="currentLevel">0</div>
+                    </div>
+                </div>
+
+                <div class="wager-box" style="margin-top:20px;">
+                    <div style="font-size: 14px; color: #e65100; font-weight: bold; margin-bottom: 5px;">💰 Current Wager:</div>
+                    <div class="wager-math" id="wagerBreakdown">1 horse × $0.00 = $0.00</div>
+                </div>
+
+                <div class="progression-indicator">
+                    <strong>Rule:</strong> Progress on major losses (less than 75% returned) | Stay on wins & near-losses
+                </div>
+            </div>
+
+            <div class="section" id="raceSection" style="display:none;">
+                <h2>Record Race Result</h2>
+                <div class="input-group">
+                    <label>Number of Horses to Wager On</label>
+                    <select id="numHorses" onchange="updateWagerBreakdown()">
+                        <option value="1">1 Horse</option>
+                        <option value="2">2 Horses</option>
+                        <option value="3">3 Horses</option>
+                        <option value="4">4 Horses</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Tote Board Payout (per $2 bet)</label>
+                    <input type="number" id="totePayout" value="0" min="0" step="0.01" placeholder="e.g., 5.40">
+                    <small style="color: #666; font-size: 12px;">Enter 0 if all horses lost</small>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-win" onclick="recordRace()" style="grid-column: span 3;">Record Race Result</button>
+                    <button class="btn-reset" onclick="resetSystem()" style="grid-column: span 3;">Reset Everything</button>
+                </div>
+            </div>
+
+            <div class="section" id="historySection" style="display:none;">
+                <h2>Race History</h2>
+                <div class="history" id="history">
+                    <p style="text-align: center; color: #999;">No races recorded yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script>
+        // System State
+        let state = {
+            startingBankroll: 0,
+            currentBankroll: 0,
+            startingPercent: 2,
+            currentLevel: 0,
+            totalWins: 0,
+            totalLosses: 0,
+            totalBreakeven: 0,
+            history: [],
+            initialized: false,
+            peakBankroll: 0
+        };
+
+        // Progression levels (percentages of bankroll)
+        const progressionLevels = [2, 3, 4, 6, 8, 10, 12, 15, 18, 22, 26, 30];
+
+        // Sound Effects using Web Audio API
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playWinSound() {
+            const now = audioContext.currentTime;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(523.25, now);
+            oscillator.frequency.setValueAtTime(659.25, now + 0.1);
+            oscillator.frequency.setValueAtTime(783.99, now + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+            
+            oscillator.start(now);
+            oscillator.stop(now + 0.5);
+        }
+
+        function playLossSound() {
+            const now = audioContext.currentTime;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.setValueAtTime(200, now);
+            oscillator.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+            
+            gainNode.gain.setValueAtTime(0.2, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            
+            oscillator.start(now);
+            oscillator.stop(now + 0.3);
+        }
+
+        function playJackpotSound() {
+            const now = audioContext.currentTime;
+            
+            for (let i = 0; i < 3; i++) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                const frequencies = [523.25, 659.25, 783.99, 1046.50];
+                
+                frequencies.forEach((freq, index) => {
+                    oscillator.frequency.setValueAtTime(freq, now + (index * 0.15));
+                });
+                
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 1);
+                
+                oscillator.start(now + (i * 0.05));
+                oscillator.stop(now + 1);
+            }
+        }
+
+        function initializeSystem() {
+            const bankroll = parseFloat(document.getElementById('bankroll').value);
+            const startPercent = parseFloat(document.getElementById('startPercent').value);
+
+            if (bankroll <= 0) {
+                alert('Please enter a valid bankroll amount');
+                return;
+            }
+
+            progressionLevels[0] = startPercent;
+
+            state = {
+                startingBankroll: bankroll,
+                currentBankroll: bankroll,
+                startingPercent: startPercent,
+                currentLevel: 0,
+                totalWins: 0,
+                totalLosses: 0,
+                totalBreakeven: 0,
+                history: [],
+                initialized: true,
+                peakBankroll: bankroll
+            };
+
+            state.history.push({
+                result: 'system-start',
+                startingBankroll: bankroll,
+                startingPercent: startPercent,
+                timestamp: new Date().toLocaleTimeString(),
+                date: new Date().toLocaleDateString()
+            });
+
+            document.getElementById('mainSection').style.display = 'block';
+            document.getElementById('raceSection').style.display = 'block';
+            document.getElementById('historySection').style.display = 'block';
+
+            saveState();
+            updateDisplay();
+            alert('System initialized! Ready to track races.');
+        }
+
+        function getCurrentBet() {
+            const percentage = progressionLevels[state.currentLevel] || progressionLevels[progressionLevels.length - 1];
+            return (state.currentBankroll * percentage) / 100;
+        }
+
+        function updateWagerBreakdown() {
+            if (!state.initialized) {
+                document.getElementById('wagerBreakdown').textContent = '1 horse × $0.00 = $0.00';
+                return;
+            }
+
+            const numHorses = parseInt(document.getElementById('numHorses').value);
+            const totalBet = getCurrent
+ Bet();
+            const betPerHorse = totalBet / numHorses;
+
+            if (numHorses === 1) {
+                document.getElementById('wagerBreakdown').textContent = `1 horse × $${totalBet.toFixed(2)} = $${totalBet.toFixed(2)}`;
+            } else {
+                document.getElementById('wagerBreakdown').textContent = `${numHorses} horses × $${betPerHorse.toFixed(2)} = $${totalBet.toFixed(2)}`;
+            }
+        }
+
+        function recordRace() {
+            if (!state.initialized) {
+                alert('Please initialize the system first');
+                return;
+            }
+
+            const totePayout = parseFloat(document.getElementById('totePayout').value);
+            const numHorses = parseInt(document.getElementById('numHorses').value);
+            
+            if (totePayout < 0) {
+                alert('Please enter a valid tote board payout');
+                return;
+            }
+
+            const totalBetAmount = getCurrentBet();
+            const betPerHorse = totalBetAmount / numHorses;
+            const actualReturn = totePayout === 0 ? 0 : (totePayout / 2) * betPerHorse;
+            
+            let profit = actualReturn - totalBetAmount;
+            let newBankroll = state.currentBankroll + profit;
+            let levelChange = 'stayed at';
+            const oldLevel = state.currentLevel;
+            let actualResult = '';
+
+            const returnPercentage = (actualReturn / totalBetAmount) * 100;
+            
+            if (returnPercentage >= 100) {
+                if (profit > 0) {
+                    state.totalWins++;
+                    actualResult = 'win';
+                } else {
+                    state.totalBreakeven++;
+                    actualResult = 'breakeven';
+                }
+                levelChange = 'stayed at';
+            } else if (returnPercentage >= 75) {
+                state.totalLosses++;
+                actualResult = 'near-breakeven';
+                levelChange = 'stayed at (75%+ back)';
+            } else {
+                state.totalLosses++;
+                actualResult = 'loss';
+                if (state.currentLevel < progressionLevels.length - 1) {
+                    state.currentLevel++;
+                    levelChange = 'progressed to';
+                } else {
+                    levelChange = 'stayed at MAX';
+                }
+            }
+
+            state.currentBankroll = newBankroll;
+
+            let reachedNewPeak = false;
+            if (newBankroll > state.peakBankroll) {
+                state.peakBankroll = newBankroll;
+                reachedNewPeak = true;
+            }
+
+            if (actualResult === 'win') {
+                if (reachedNewPeak) {
+                    playJackpotSound();
+                    setTimeout(() => {
+                        alert('🎰 NEW PEAK BANKROLL! 🎰\n\nCongratulations!\n\n💰 $' + newBankroll.toFixed(2));
+                    }, 100);
+                } else {
+                    playWinSound();
+                }
+            } else if (actualResult === 'loss') {
+                playLossSound();
+            }
+
+            const historyItem = {
+                result: actualResult,
+                totalBetAmount: totalBetAmount,
+                numHorses: numHorses,
+                betPerHorse: betPerHorse,
+                totePayout: totePayout,
+                profit: profit,
+                actualReturn: actualReturn,
+                returnPercentage: returnPercentage,
+                bankroll: newBankroll,
+                level: state.currentLevel,
+                oldLevel: oldLevel,
+                levelChange: levelChange,
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            state.history.unshift(historyItem);
+
+            document.getElementById('totePayout').value = 0;
+
+            saveState();
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('currentBankroll').textContent = `$${state.currentBankroll.toFixed(2)}`;
+            document.getElementById('peakBankroll').textContent = `$${state.peakBankroll.toFixed(2)}`;
+            document.getElementById('currentBet').textContent = `$${getCurrentBet().toFixed(2)}`;
+            document.getElementById('currentLevel').textContent = `${state.currentLevel + 1} (${progressionLevels[state.currentLevel]}%)`;
+
+            updateWagerBreakdown();
+
+            const historyDiv = document.getElementById('history');
+            if (state.history.length === 0) {
+                historyDiv.innerHTML = '<p style="text-align: center; color: #999;">No races recorded yet</p>';
+            } else {
+                historyDiv.innerHTML = state.history.map(item => {
+                    if (item.result === 'system-start') {
+                        return `
+                            <div class="history-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                <div>
+                                    <strong>🚀 SYSTEM STARTED</strong><br>
+                                    <small>${item.date} at ${item.timestamp}</small>
+                                </div>
+                                <div style="text-align: right;">
+                                    <strong>$${item.startingBankroll.toFixed(2)}</strong><br>
+                                    <small>Initial Bankroll</small>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    let resultClass = 'loss';
+                    let resultEmoji = '❌';
+                    
+                    if (item.result === 'win') {
+                        resultClass = 'win';
+                        resultEmoji = '✅';
+                    } else if (item.result === 'breakeven') {
+                        resultClass = 'breakeven';
+                        resultEmoji = '➖';
+                    } else if (item.result === 'near-breakeven') {
+                        resultClass = 'breakeven';
+                        resultEmoji = '⚠️';
+                    }
+                    
+                    const profitColor = item.profit > 0 ? '#28a745' : item.profit < 0 ? '#dc3545' : '#ffc107';
+                    
+                    let resultText = item.result === 'near-breakeven' ? 
+                        `LOSS (${item.returnPercentage.toFixed(0)}% back)` : 
+                        item.result.toUpperCase();
+                    
+                    const horseInfo = item.numHorses > 1 ? 
+                        ` | ${item.numHorses} horses @ $${item.betPerHorse.toFixed(2)} each` : 
+                        '';
+                    
+                    return `
+                        <div class="history-item ${resultClass}">
+                            <div>
+                                <strong>${resultEmoji} ${resultText}</strong><br>
+                                <small>${item.timestamp} | Bet: $${item.totalBetAmount.toFixed(2)}${horseInfo}</small><br>
+                                <small>Tote: $${item.totePayout.toFixed(2)} | ${item.levelChange} Level ${item.level + 1}</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <strong style="color: ${profitColor};">${item.profit >= 0 ? '+' : ''}$${item.profit.toFixed(2)}</strong><br>
+                                <small>Balance: $${item.bankroll.toFixed(2)}</small>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('miracleWorkerState', JSON.stringify(state));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const savedState = localStorage.getItem('miracleWorkerState');
+                if (savedState) {
+                    state = JSON.parse(savedState);
+                    
+                    if (state.initialized) {
+                        document.getElementById('mainSection').style.display = 'block';
+                        document.getElementById('raceSection').style.display = 'block';
+                        document.getElementById('historySection').style.display = 'block';
+                    }
+                    
+                    updateDisplay();
+                    return true;
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+            }
+            return false;
+        }
+
+        function resetSystem() {
+            const firstConfirm = confirm('⚠️ RESET ENTIRE SYSTEM?\n\nThis will delete EVERYTHING. Are you sure?');
+            if (!firstConfirm) return;
+
+            const secondConfirm = confirm('⚠️ FINAL WARNING\n\nThis CANNOT be undone. Proceed?');
+            if (!secondConfirm) return;
+
+            state = {
+                startingBankroll: 0,
+                currentBankroll: 0,
+                startingPercent: 2,
+                currentLevel: 0,
+                totalWins: 0,
+                totalLosses: 0,
+                totalBreakeven: 0,
+                history: [],
+                initialized: false,
+                peakBankroll: 0
+            };
+
+            try {
+                localStorage.removeItem('miracleWorkerState');
+            } catch (e) {
+                console.error('Failed to clear localStorage:', e);
+            }
+
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('raceSection').style.display = 'none';
+            document.getElementById('historySection').style.display = 'none';
+
+            updateDisplay();
+            
+            alert('✅ System completely reset!');
+        }
+
+        window.addEventListener('load', function() {
+            loadState();
+
+            const autoClearFields = ['bankroll', 'startPercent', 'totePayout'];
+            autoClearFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('focus', function() {
+                        this.select();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
